@@ -19,7 +19,7 @@ Adds different snow-based weaponry. (and snow cones!)
 [[dependencies.snowyweaponry]]
     modId="neoforge"
     type="required"
-    versionRange="[26.3.0.0-beta,)"
+    versionRange="[26.3.0.58-beta,)"
     ordering="NONE"
     side="BOTH"
 
