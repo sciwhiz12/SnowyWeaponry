@@ -15,8 +15,7 @@ iconFile="snowyweaponry:textures/item/gold_cored_snowball.png"
 description='''
 Adds different snow-based weaponry. (and snow cones!)
 
-§oThis mod was an entry for §2MMD§r's §bWinterJam 2020§r.
-'''
+§oThis mod was an entry for §2MMD§r's §bWinterJam 2020§r.'''
 
 [[dependencies.snowyweaponry]]
     modId="neoforge"
