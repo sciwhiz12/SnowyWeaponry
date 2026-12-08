@@ -1,6 +1,7 @@
 modLoader="javafml"
 loaderVersion="[1,)"
 license="MIT License"
+licenseURL="https://github.com/sciwhiz12/SnowyWeaponry/blob/HEAD/LICENSE.txt"
 issueTrackerURL="https://github.com/sciwhiz12/SnowyWeaponry/issues"
 
 [[mods]]
