@@ -33,7 +33,7 @@ public class PotionConeItem extends Item {
 
     @Override
     public Component getName(ItemStack stack) {
-        @Nullable PotionContents potioncontents = stack.get(DataComponents.POTION_CONTENTS);
+        PotionContents potioncontents = stack.get(DataComponents.POTION_CONTENTS);
         return potioncontents != null ? potioncontents.getName(this.descriptionId + ".effect.") : super.getName(stack);
     }
 }
