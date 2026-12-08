@@ -10,6 +10,7 @@ displayName="Snowy Weaponry"
 displayURL="https://github.com/sciwhiz12/SnowyWeaponry"
 credits="To the wonderful folks at MMD for WinterJam"
 authors="§esciwhiz12§r"
+iconFile="snowyweaponry:textures/item/gold_cored_snowball.png"
 description='''
 Adds different snow-based weaponry. (and snow cones!)
 
