@@ -12,10 +12,7 @@ version = versions.version
 println "Mod version: $version"
 
 sourceSets {
-    data.resources {
-        srcDirs += 'src/data/clientResources'
-        srcDirs += 'src/data/serverResources'
-    }
+    data
     main.resources {
         srcDirs += data.resources.srcDirs
         exclude '.cache/'
@@ -49,20 +46,7 @@ neoForge {
         clientData {
             clientData()
             programArguments.addAll '--mod', modid, '--all'
-            var srcDir = sourceSets.data.resources.srcDirs[1]
-
-            programArguments.addAll '--output', srcDir.toString()
-            for (var existingDir : (sourceSets.main.resources.srcDirs - srcDir)) {
-                programArguments.addAll '--existing', existingDir.toString()
-            }
-
-            sourceSet = sourceSets.data
-        }
-
-        serverData {
-            serverData()
-            programArguments.addAll '--mod', modid, '--all'
-            var srcDir = sourceSets.data.resources.srcDirs[2]
+            var srcDir = sourceSets.data.resources.srcDirs[0]
 
             programArguments.addAll '--output', srcDir.toString()
             for (var existingDir : (sourceSets.main.resources.srcDirs - srcDir)) {

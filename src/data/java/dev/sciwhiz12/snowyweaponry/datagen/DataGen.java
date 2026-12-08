@@ -15,17 +15,11 @@ import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 public class DataGen {
     @SubscribeEvent
     public static void onGatherDataClient(GatherDataEvent.Client event) {
-        SnowyWeaponry.LOG.debug("Gathering data for client data generation");
+        SnowyWeaponry.LOG.debug("Gathering data for data generation on client");
         final PackOutput output = event.getGenerator().getPackOutput();
 
         event.addProvider(new Languages(output));
         event.addProvider(new Models(output));
-    }
-
-    @SubscribeEvent
-    public static void onGatherDataServer(GatherDataEvent.Server event) {
-        SnowyWeaponry.LOG.debug("Gathering data for server data generation");
-
         event.createProvider(ItemTags::new);
         event.createProvider(EntityTags::new);
         event.addProvider(new DamageTypeTags(event.getGenerator().getPackOutput(), event.getWorldLookupProvider()));
