@@ -17,6 +17,7 @@ public final class ClientReference {
     private ClientReference() {
     } // Prevent instantiation
 
+    @SuppressWarnings("unused")
     public static final class EntityRenderers {
         private EntityRenderers() {
         } // Prevent instantiation
