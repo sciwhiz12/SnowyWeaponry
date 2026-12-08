@@ -3,28 +3,12 @@ package dev.sciwhiz12.snowyweaponry;
 import dev.sciwhiz12.snowyweaponry.Reference.Items;
 import dev.sciwhiz12.snowyweaponry.item.PotionConeItem;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
 public final class Registration {
     private Registration() {
     } // Prevent instantiation
-
-    @SubscribeEvent
-    static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(Registration::registerDispenserBehavior);
-    }
-
-    static void registerDispenserBehavior() {
-        SnowyWeaponry.LOG.debug("Registering dispenser behavior for items");
-        DispenserBlock.registerProjectileBehavior(Items.IRON_CORED_SNOWBALL);
-        DispenserBlock.registerProjectileBehavior(Items.GOLD_CORED_SNOWBALL);
-        DispenserBlock.registerProjectileBehavior(Items.DIAMOND_CORED_SNOWBALL);
-        DispenserBlock.registerProjectileBehavior(Items.NETHERITE_CORED_SNOWBALL);
-        DispenserBlock.registerProjectileBehavior(Items.EXPLOSIVE_SNOWBALL);
-    }
 
     @SubscribeEvent
     static void onCreativeModeTabBuildContentsEvent(BuildCreativeModeTabContentsEvent event) {

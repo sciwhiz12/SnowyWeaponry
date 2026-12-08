@@ -7,6 +7,7 @@ import dev.sciwhiz12.snowyweaponry.item.ExplosiveSnowballItem;
 import dev.sciwhiz12.snowyweaponry.item.PotionConeItem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -64,25 +65,30 @@ public final class Reference {
 
         public static final DeferredItem<CoredSnowballItem> IRON_CORED_SNOWBALL = REGISTER.registerItem("iron_cored_snowball", props ->
                 new CoredSnowballItem(props
-                        .stacksTo(16),
+                        .stacksTo(16)
+                        .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE),
                         2, 0));
         public static final DeferredItem<CoredSnowballItem> GOLD_CORED_SNOWBALL = REGISTER.registerItem("gold_cored_snowball", props ->
                 new CoredSnowballItem(props
-                        .stacksTo(16),
+                        .stacksTo(16)
+                        .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE),
                         1, 1));
         public static final DeferredItem<CoredSnowballItem> DIAMOND_CORED_SNOWBALL = REGISTER.registerItem("diamond_cored_snowball", props ->
                 new CoredSnowballItem(props
-                        .stacksTo(16),
+                        .stacksTo(16)
+                        .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE),
                         3, 0, () ->
                         new MobEffectInstance(MobEffects.SLOWNESS, 30, 0, false, true, false)));
         public static final DeferredItem<CoredSnowballItem> NETHERITE_CORED_SNOWBALL = REGISTER.registerItem("netherite_cored_snowball", props ->
                 new CoredSnowballItem(props
-                        .stacksTo(16),
+                        .stacksTo(16)
+                        .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE),
                         4, 0, () ->
                         new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, true, false)));
         public static final DeferredItem<ExplosiveSnowballItem> EXPLOSIVE_SNOWBALL = REGISTER.registerItem("explosive_snowball", props ->
                 new ExplosiveSnowballItem(props
-                        .stacksTo(8)));
+                        .stacksTo(8)
+                        .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE)));
 
         public static final DeferredItem<Item> WAFER_CONE = REGISTER.registerItem("wafer_cone", props ->
                 new Item(props

@@ -131,11 +131,11 @@ public class Recipes extends RecipeProvider {
                                 commonInfo,
                                 bookInfo,
                                 Ingredient.of(Items.POTION, Items.SPLASH_POTION),
-                                Ingredient.of(Reference.Items.SNOW_CONE),
+                                Ingredient.of(Reference.Items.SNOW_CONE.asItem()),
                                 new ItemStackTemplate(Reference.Items.POTION_SNOW_CONE, 8)
                         )
                 )
-                .unlockedBy("has_snow_cone", this.has(Reference.Items.SNOW_CONE))
+                .unlockedBy("has_snow_cone", this.has(Reference.Items.SNOW_CONE.asItem()))
                 .save(this.output, Reference.Items.POTION_SNOW_CONE.getRegisteredName());
     }
 }
