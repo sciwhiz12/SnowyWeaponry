@@ -17,7 +17,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.food.FoodProperties;
@@ -31,8 +30,6 @@ import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
-import java.util.function.Supplier;
 
 /**
  * Registers and holds references to constants and objects created and registered by this mod.
@@ -145,22 +142,22 @@ public final class Reference {
         private EntityTypes() {
         } // Prevent instantiation
 
-        static final DeferredRegister<EntityType<?>> REGISTER = DeferredRegister.create(Registries.ENTITY_TYPE, SnowyWeaponry.MODID);
+        static final DeferredRegister.Entities REGISTER = DeferredRegister.createEntities(SnowyWeaponry.MODID);
 
-        public static final DeferredHolder<EntityType<?>, EntityType<CoredSnowball>> CORED_SNOWBALL = register("cored_snowball", () ->
-                EntityType.Builder.<CoredSnowball>of(CoredSnowball::new, MobCategory.MISC)
+        public static final DeferredHolder<EntityType<?>, EntityType<CoredSnowball>> CORED_SNOWBALL = REGISTER.registerEntityType("cored_snowball",
+                CoredSnowball::new,
+                MobCategory.MISC,
+                builder -> builder
                         .sized(0.25F, 0.25F)
                         .clientTrackingRange(4)
                         .updateInterval(10));
-        public static final DeferredHolder<EntityType<?>, EntityType<ExplosiveSnowball>> EXPLOSIVE_SNOWBALL = register("explosive_snowball", () ->
-                EntityType.Builder.<ExplosiveSnowball>of(ExplosiveSnowball::new, MobCategory.MISC)
+        public static final DeferredHolder<EntityType<?>, EntityType<ExplosiveSnowball>> EXPLOSIVE_SNOWBALL = REGISTER.registerEntityType("explosive_snowball",
+                ExplosiveSnowball::new,
+                MobCategory.MISC,
+                builder -> builder
                         .sized(0.25F, 0.25F)
                         .clientTrackingRange(4)
                         .updateInterval(10));
-
-        private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name, Supplier<EntityType.Builder<T>> builder) {
-            return REGISTER.register(name, () -> builder.get().build(ResourceKey.create(Registries.ENTITY_TYPE, SnowyWeaponry.id(name))));
-        }
     }
 
     public static final class DamageTypes {
