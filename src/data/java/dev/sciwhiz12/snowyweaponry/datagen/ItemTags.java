@@ -21,9 +21,9 @@ public class ItemTags extends ItemTagsProvider {
                 .addTag(Reference.Tags.NUGGETS_NETHERITE);
 
         tag(Reference.Tags.NUGGETS_DIAMOND)
-                .add(Reference.Items.DIAMOND_CHUNK.getKey());
+                .add(Reference.Items.DIAMOND_CHUNK.key());
         tag(Reference.Tags.NUGGETS_NETHERITE)
-                .add(Reference.Items.NETHERITE_NUGGET.getKey());
+                .add(Reference.Items.NETHERITE_NUGGET.key());
     }
 
     public String getName() {
