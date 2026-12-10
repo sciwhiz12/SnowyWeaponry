@@ -5,7 +5,7 @@ import dev.sciwhiz12.snowyweaponry.entity.CoredSnowball;
 import dev.sciwhiz12.snowyweaponry.entity.ExplosiveSnowball;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 /**
@@ -22,7 +22,7 @@ public final class ClientReference {
         private EntityRenderers() {
         } // Prevent instantiation
 
-        static final DeferredClientRegister.EntityRenderers REGISTER = new DeferredClientRegister.EntityRenderers(SnowyWeaponry.MODID);
+        static final DependentDeferredRegister.EntityRenderers REGISTER = DependentDeferredRegister.createEntityRenderers(SnowyWeaponry.MODID);
 
         public static final DeferredHolder<EntityRendererProvider<?>, EntityRendererProvider<CoredSnowball>> CORED_SNOWBALL =
                 REGISTER.registerRenderer(EntityTypes.CORED_SNOWBALL, ThrownItemRenderer::new);
